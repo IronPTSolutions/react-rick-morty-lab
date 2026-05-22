@@ -5,11 +5,11 @@ const http = axios.create({
 });
 
 export async function listCharacters() {
-  const response = await rmApi.get('/character');
-  return response.data.results;
+  const { data } = await http.get('/character');
+  return data?.results ?? [];
 }
 
 export async function getCharacter(id) {
-  const response = await rmApi.get(`/character/${id}`);
-  return response.data;
+  const { data } = await http.get(`/character/${id}`);
+  return data;
 }

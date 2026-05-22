@@ -11,8 +11,8 @@ function CharacterDetailPage() {
   useEffect(() => {
     const fetchCharacter = async () => {
       try {
-        const data = await getCharacter(id);
-        setCharacter(data);
+        const character = await getCharacter(id);
+        setCharacter(character);
       } catch {
         toast.error('Error loading character details.');
       }

@@ -13,8 +13,8 @@ function CharactersList() {
   useEffect(() => {
     const fetchCharacters = async () => {
       try {
-        const data = await listCharacters();
-        setCharacters(data);
+        const characters = await listCharacters();
+        setCharacters(characters);
       } catch {
         toast.error('Error loading characters. Please try again.');
       }
