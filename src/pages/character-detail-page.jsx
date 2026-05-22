@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router';
+import { useParams, Link } from 'react-router';
 import { ClipLoader } from 'react-spinners';
 import { toast } from 'react-toastify';
 import { getCharacter } from '../services/rm-service';
 
 function CharacterDetailPage() {
   const { id } = useParams();
-  const navigate = useNavigate();
   const [character, setCharacter] = useState(null);
 
   useEffect(() => {
@@ -34,9 +33,9 @@ function CharacterDetailPage() {
 
   return (
     <div className="container mt-5" style={{ maxWidth: '720px' }}>
-      <button className="btn btn-outline-secondary mb-3" onClick={() => navigate('/')}>
+      <Link to="/" className="btn btn-outline-secondary mb-3">
         ← Back to list
-      </button>
+      </Link>
       <div className="card border-0 shadow-sm">
         <div className="row g-0">
           <div className="col-md-5">
