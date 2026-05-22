@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 function CharacterItem({ character }) {
   return (
     <div className="card" style={{ width: '18rem' }}>
@@ -7,6 +9,9 @@ function CharacterItem({ character }) {
         <p className="card-text">
           <span>{character.status}</span> — <span>{character.species}</span>
         </p>
+        <Link to={`/characters/${character.id}`} className="btn btn-sm btn-outline-secondary">
+          Ver detalle
+        </Link>
       </div>
     </div>
   );
