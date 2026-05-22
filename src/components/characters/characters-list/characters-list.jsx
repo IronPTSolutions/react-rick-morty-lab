@@ -12,11 +12,19 @@ function CharactersList() {
   const [filter, setFilter] = useState('All');
 
   useEffect(() => {
-    setLoading(true);
-    listCharacters()
-      .then(data => setCharacters(data))
-      .catch(() => toast.error('Error loading characters. Please try again.'))
-      .finally(() => setLoading(false));
+    const fetchCharacters = async () => {
+      try {
+        setLoading(true);
+        const data = await listCharacters();
+        setCharacters(data);
+      } catch {
+        toast.error('Error loading characters. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCharacters();
   }, []);
 
   const filtered = filter === 'All'
