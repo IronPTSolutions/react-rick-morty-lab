@@ -32,7 +32,7 @@ function CharacterDetailPage() {
   const { name, image, status, species, gender, origin, location } = character;
 
   return (
-    <div className="container mt-5" style={{ maxWidth: '720px' }}>
+    <div className="mt-5 px-4" style={{ maxWidth: '720px' }}>
       <Link to="/" className="btn btn-outline-secondary mb-3">
         ← Back to list
       </Link>
