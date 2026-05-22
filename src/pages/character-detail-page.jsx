@@ -32,7 +32,7 @@ function CharacterDetailPage() {
   const { name, image, status, species, gender, origin, location } = character;
 
   return (
-    <div className="mt-5 px-4" style={{ maxWidth: '720px' }}>
+    <div className="container mt-5" style={{ maxWidth: '720px' }}>
       <Link to="/" className="btn btn-outline-secondary mb-3">
         ← Back to list
       </Link>
@@ -46,7 +46,7 @@ function CharacterDetailPage() {
               style={{ objectFit: 'cover', height: '100%', width: '100%' }}
             />
           </div>
-          <div className="col-md-7 d-flex align-items-center">
+          <div className="col-md-7 d-flex align-items-center text-start">
             <div className="card-body p-4">
               <h2 className="card-title mb-3">{name}</h2>
               <ul className="list-unstyled mb-0">
