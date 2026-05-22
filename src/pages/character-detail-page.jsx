@@ -36,7 +36,7 @@ function CharacterDetailPage() {
       <Link to="/" className="btn btn-outline-secondary mb-3">
         ← Back to list
       </Link>
-      <div className="card border-0 shadow-sm d-flex flex-row">
+      <div className="card border-0 shadow-sm d-flex flex-row" style={{ maxWidth: '720px' }}>
         <img
           src={image}
           alt={name}
@@ -51,20 +51,6 @@ function CharacterDetailPage() {
             <li className="mb-2"><strong>Origin:</strong> {origin.name}</li>
             <li><strong>Location:</strong> {location.name}</li>
           </ul>
-        </div>
-      </div>
-          <div className="col-md-7 d-flex align-items-center text-start">
-            <div className="card-body p-4">
-              <h2 className="card-title mb-3">{name}</h2>
-              <ul className="list-unstyled mb-0">
-                <li className="mb-2"><strong>Status:</strong> {status}</li>
-                <li className="mb-2"><strong>Species:</strong> {species}</li>
-                <li className="mb-2"><strong>Gender:</strong> {gender}</li>
-                <li className="mb-2"><strong>Origin:</strong> {origin.name}</li>
-                <li><strong>Location:</strong> {location.name}</li>
-              </ul>
-            </div>
-          </div>
         </div>
       </div>
     </div>
