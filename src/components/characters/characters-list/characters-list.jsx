@@ -7,20 +7,16 @@ import CharacterItem from '../characters-item/character-item';
 const STATUS_FILTERS = ['All', 'Alive', 'Dead', 'unknown'];
 
 function CharactersList() {
-  const [characters, setCharacters] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [characters, setCharacters] = useState(null);
   const [filter, setFilter] = useState('All');
 
   useEffect(() => {
     const fetchCharacters = async () => {
       try {
-        setLoading(true);
         const data = await listCharacters();
         setCharacters(data);
       } catch {
         toast.error('Error loading characters. Please try again.');
-      } finally {
-        setLoading(false);
       }
     };
 
@@ -31,7 +27,7 @@ function CharactersList() {
     ? characters
     : characters.filter(c => c.status === filter);
 
-  if (loading) {
+  if (!characters) {
     return (
       <div className="d-flex justify-content-center mt-5">
         <ClipLoader size={60} color="#36d7b7" />
