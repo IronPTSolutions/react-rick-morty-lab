@@ -1,7 +1,10 @@
 import axios from 'axios';
 
-const BASE_URL = 'https://rickandmortyapi.com/api';
+const rmApi = axios.create({
+  baseURL: 'https://rickandmortyapi.com/api',
+});
 
-export function listCharacters() {
-  return axios.get(`${BASE_URL}/character`).then(response => response.data.results);
+export async function listCharacters() {
+  const response = await rmApi.get('/character');
+  return response.data.results;
 }
