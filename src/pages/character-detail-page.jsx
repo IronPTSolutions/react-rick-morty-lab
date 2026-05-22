@@ -7,17 +7,21 @@ import { getCharacter } from '../services/rm-service';
 function CharacterDetailPage() {
   const { id } = useParams();
   const [character, setCharacter] = useState(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setLoading(true);
-    getCharacter(id)
-      .then(data => setCharacter(data))
-      .catch(() => toast.error('Error loading character details.'))
-      .finally(() => setLoading(false));
+    const fetchCharacter = async () => {
+      try {
+        const data = await getCharacter(id);
+        setCharacter(data);
+      } catch {
+        toast.error('Error loading character details.');
+      }
+    };
+
+    fetchCharacter();
   }, [id]);
 
-  if (loading) {
+  if (!character) {
     return (
       <div className="d-flex justify-content-center mt-5">
         <ClipLoader size={60} color="#36d7b7" />
@@ -25,21 +29,32 @@ function CharacterDetailPage() {
     );
   }
 
-  if (!character) return null;
+  const { name, image, status, species, gender, origin, location } = character;
 
   return (
-    <div className="container mt-4">
-      <div className="row">
-        <div className="col-md-4">
-          <img src={character.image} alt={character.name} className="img-fluid rounded" />
-        </div>
-        <div className="col-md-8">
-          <h2>{character.name}</h2>
-          <p><strong>Status:</strong> {character.status}</p>
-          <p><strong>Species:</strong> {character.species}</p>
-          <p><strong>Gender:</strong> {character.gender}</p>
-          <p><strong>Origin:</strong> {character.origin.name}</p>
-          <p><strong>Location:</strong> {character.location.name}</p>
+    <div className="container mt-5" style={{ maxWidth: '720px' }}>
+      <div className="card border-0 shadow-sm">
+        <div className="row g-0">
+          <div className="col-md-5">
+            <img
+              src={image}
+              alt={name}
+              className="img-fluid rounded-start"
+              style={{ objectFit: 'cover', height: '100%', width: '100%' }}
+            />
+          </div>
+          <div className="col-md-7 d-flex align-items-center">
+            <div className="card-body p-4">
+              <h2 className="card-title mb-3">{name}</h2>
+              <ul className="list-unstyled mb-0">
+                <li className="mb-2"><strong>Status:</strong> {status}</li>
+                <li className="mb-2"><strong>Species:</strong> {species}</li>
+                <li className="mb-2"><strong>Gender:</strong> {gender}</li>
+                <li className="mb-2"><strong>Origin:</strong> {origin.name}</li>
+                <li><strong>Location:</strong> {location.name}</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </div>
