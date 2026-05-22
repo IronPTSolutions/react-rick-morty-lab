@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { ClipLoader } from 'react-spinners';
 import { toast } from 'react-toastify';
 import { listCharacters } from '../../../services/rm-service';
-import CharacterItem from '../characters-item/CharacterItem';
+import CharacterItem from '../characters-item/character-item';
 
 const STATUS_FILTERS = ['All', 'Alive', 'Dead', 'unknown'];
 
